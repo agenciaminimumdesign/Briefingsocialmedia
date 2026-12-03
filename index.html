@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Briefing · Social Media</title>
+<meta name="theme-color" content="#F3EBDD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabriela&family=Montserrat:wght@400;500;600&family=Urbanist:wght@300;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar" id="bar" aria-hidden="true"><i></i></div>
+
+<section id="hero" class="screen hero">
+  <div class="orb" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div>
+  <span class="corner l">Briefing de Social Media</span><span class="corner r">Para novos projetos</span>
+  <span class="dot" aria-hidden="true"></span>
+  <h1 class="logo"><span class="s">Social</span><span class="m">media</span></h1>
+  <span class="rule" aria-hidden="true"></span>
+  <p class="lead">Antes de criar, precisamos entender o seu negócio.</p>
+  <button class="btn" id="start" type="button">Começar briefing <span aria-hidden="true">→</span></button>
+  <p class="meta">9 etapas · cerca de 10 minutos</p>
+</section>
+
+<main id="flow" class="screen flow" hidden>
+  <header class="flow-head">
+    <span class="mini"><b>Social</b> <em>media</em></span>
+    <span class="count" id="count" aria-live="polite">01 / 07</span>
+  </header>
+
+  <div class="flow-grid">
+  <aside class="rail" aria-hidden="true"><div class="big-n" id="bign">01</div><ol id="railList"></ol></aside>
+  <div class="pane"><form id="form" novalidate>
+    <!-- 1 -->
+    <section class="step" data-step="1">
+      <h2>01 — Sobre o negócio</h2>
+      <p class="help">Queremos conhecer melhor a sua empresa.</p>
+      <div class="field"><label for="empresa">Nome da empresa</label>
+        <input id="empresa" name="empresa" type="text" autocomplete="organization"></div>
+      <div class="field"><label for="sobre">Conte um pouco sobre o seu negócio</label>
+        <textarea id="sobre" name="sobre" rows="6" placeholder="Explique o que sua empresa faz, quais produtos ou serviços oferece e o que considera importante que nossa equipe saiba."></textarea></div>
+    </section>
+    <!-- 2 -->
+    <section class="step" data-step="2" hidden>
+      <h2>02 — Objetivo</h2>
+      <p class="help">O que você espera alcançar através das redes sociais?</p>
+      <div class="field"><label for="objetivo">Qual é o principal objetivo da sua empresa nas redes sociais?</label>
+        <p class="hint">Toque nos exemplos para incluir, ou escreva o seu próprio.</p>
+        <div class="chips" data-group="objetivos">
+          <button type="button" class="chip">Atrair novos clientes</button>
+          <button type="button" class="chip">Aumentar vendas</button>
+          <button type="button" class="chip">Fortalecer a marca</button>
+          <button type="button" class="chip">Gerar autoridade</button>
+          <button type="button" class="chip">Melhorar o posicionamento</button>
+          <button type="button" class="chip">Aumentar o engajamento</button>
+          <button type="button" class="chip">Divulgar serviços/produtos</button>
+        </div>
+        <textarea id="objetivo" name="objetivo" rows="4" placeholder="Escreva aqui o seu objetivo, com as suas palavras."></textarea></div>
+    </section>
+    <!-- 3 -->
+    <section class="step" data-step="3" hidden>
+      <h2>03 — Público-alvo</h2>
+      <p class="help">Quanto melhor entendermos seu público, mais assertiva será a comunicação.</p>
+      <div class="field"><label for="publico">Quem é o seu público?</label>
+        <textarea id="publico" name="publico" rows="7" placeholder="Descreva seu cliente ideal, faixa etária, localização, profissão, interesses, comportamento de compra e qualquer outra informação relevante."></textarea></div>
+    </section>
+    <!-- 4 -->
+    <section class="step" data-step="4" hidden>
+      <h2>04 — Tom de voz</h2>
+      <p class="help">Como você gostaria que sua marca se comunicasse?</p>
+      <div class="field"><label>Escolha quantas opções quiser</label>
+        <div class="chips big" data-group="tom">
+          <button type="button" class="chip">Profissional</button><button type="button" class="chip">Descontraído</button>
+          <button type="button" class="chip">Sofisticado</button><button type="button" class="chip">Próximo</button>
+          <button type="button" class="chip">Educativo</button><button type="button" class="chip">Inspirador</button>
+          <button type="button" class="chip">Divertido</button><button type="button" class="chip">Direto</button>
+          <button type="button" class="chip">Institucional</button><button type="button" class="chip">Autoridade</button>
+          <button type="button" class="chip" data-other="tomOutro">Outro</button>
+        </div>
+        <input id="tomOutro" name="tomOutro" type="text" placeholder="Qual outro tom?" hidden aria-label="Outro tom de voz"></div>
+      <div class="field"><label for="forma">Existe alguma forma específica de falar que devemos seguir ou evitar?</label>
+        <textarea id="forma" name="forma" rows="4"></textarea></div>
+    </section>
+    <!-- 5 -->
+    <section class="step" data-step="5" hidden>
+      <h2>05 — Conteúdo</h2>
+      <p class="help">Agora queremos entender o que você gostaria de comunicar.</p>
+      <div class="field"><label>Você já sabe quais assuntos gostaria de abordar nas redes sociais?</label>
+        <div class="choices" data-group="temasSabe">
+          <button type="button" class="choice" data-value="sim">Sim, já tenho alguns temas</button>
+          <button type="button" class="choice" data-value="nao">Ainda não</button>
+        </div></div>
+      <div class="field reveal" id="temasSim" hidden><label for="temas">Liste os temas, assuntos ou ideias de conteúdo que você gostaria de abordar.</label>
+        <textarea id="temas" name="temas" rows="6"></textarea></div>
+      <div class="field reveal" id="temasNao" hidden><label for="area">Conte detalhadamente sobre sua área de atuação, seus serviços/produtos, diferenciais, dúvidas frequentes dos clientes e assuntos que considera importantes.</label>
+        <textarea id="area" name="area" rows="7"></textarea></div>
+      <p class="note">Caso não saiba exatamente quais conteúdos deseja, nossa equipe poderá desenvolver as ideias a partir das informações fornecidas.</p>
+    </section>
+    <!-- 6 -->
+    <section class="step" data-step="6" hidden>
+      <h2>06 — Materiais para o conteúdo</h2>
+      <p class="help">Você já possui materiais que podem ser utilizados nas redes sociais?</p>
+      <div class="field"><div class="choices" data-group="materiais">
+        <button type="button" class="choice" data-value="sim">Sim, tenho materiais</button>
+        <button type="button" class="choice" data-value="nao">Não tenho materiais</button></div></div>
+      <div class="reveal" id="matSim" hidden>
+        <div class="field"><label>Fotos, vídeos, logos, PDFs, apresentações e outros arquivos</label>
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Selecionar arquivos">
+            <input type="file" id="files" multiple hidden>
+            <span class="plus" aria-hidden="true">+</span>
+            <p>Arraste seus arquivos aqui ou clique para selecionar.</p>
+            <small>Até 10 arquivos (25 MB cada, 50 MB no total). Para mais, use o link abaixo.</small>
+          </div>
+          <ul class="files" id="fileList"></ul></div>
+        <div class="field"><label for="link">Possui materiais armazenados no Google Drive, WeTransfer ou outro local?</label>
+          <input id="link" name="link" type="url" inputmode="url" placeholder="Cole aqui o link dos seus arquivos."></div>
+      </div>
+      <p class="note reveal" id="matNao" hidden>Sem problema. Nossa equipe poderá desenvolver os materiais necessários a partir das informações deste briefing.</p>
+    </section>
+    <!-- 7 -->
+    <section class="step" data-step="7" hidden>
+      <h2>07 — Quantidade de posts</h2>
+      <p class="help">Entenda como funciona a contabilização de conteúdos do seu pacote.</p>
+      <p class="body">O pacote contempla <b>10 posts estáticos</b>, sendo que cada post estático corresponde a uma única imagem. Você pode solicitar conteúdos em formato de carrossel, conforme a sua necessidade. Porém, <b>cada slide de um carrossel é contabilizado como 1 post</b> dentro do pacote contratado.</p>
+      <div class="ex-list">
+        <div class="ex"><div class="sq"><i></i></div><p><b>1 post estático</b><span>= 1 post utilizado</span></p></div>
+        <div class="ex"><div class="sq"><i></i><i></i><i></i></div><p><b>1 carrossel com 3 slides</b><span>= 3 posts utilizados</span></p></div>
+        <div class="ex"><div class="sq"><i></i><i></i><i></i><i></i><i></i></div><p><b>1 carrossel com 5 slides</b><span>= 5 posts utilizados</span></p></div>
+      </div>
+      <div class="calc">
+        <p class="calc-t">Exemplo prático</p>
+        <div class="slots" aria-hidden="true"><i class="used"></i><i class="used"></i><i class="used"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p>Se você solicitar um carrossel com 3 slides, serão descontados <b>3 dos 10 posts</b> disponíveis. Restarão <b>7 posts</b> para serem produzidos, podendo ser estáticos ou distribuídos em outros carrosséis.</p>
+      </div>
+      <p class="note">Você tem liberdade para escolher entre conteúdos estáticos e carrosséis, desde que respeite o limite total de 10 posts.</p>
+      <div class="agree" id="agree">
+        <p>“Estou ciente e de acordo com a forma de contabilização dos posts descrita acima.”</p>
+        <label class="check"><input type="checkbox" id="ciente" name="ciente"><span class="box" aria-hidden="true"></span><span>Li e estou de acordo.</span></label>
+      </div>
+    </section>
+    <!-- 8 -->
+    <section class="step" data-step="8" hidden>
+      <h2>08 — Estrutura do feed</h2>
+      <p class="q">Como você prefere organizar o visual do seu feed?</p>
+      <p class="help">Escolha a estrutura visual que mais combina com a sua marca. Essas referências nos ajudam a entender como você gostaria que seus conteúdos fossem organizados no Instagram.</p>
+      <div class="feed-grid" id="feed">
+        <div class="fc"><button type="button" class="feed-card" data-value="Elegante"><img src="assets/feed-elegante.jpg" alt="Referência de feed: Elegante" loading="lazy"><span class="fname"><em>Modelo 1</em>Elegante</span></button><button type="button" class="zoom" aria-label="Ampliar modelo Elegante">Ampliar</button></div>
+        <div class="fc"><button type="button" class="feed-card" data-value="Elegante e Minimalista"><img src="assets/feed-elegante-minimalista.jpg" alt="Referência de feed: Elegante e Minimalista" loading="lazy"><span class="fname"><em>Modelo 2</em>Elegante e Minimalista</span></button><button type="button" class="zoom" aria-label="Ampliar modelo Elegante e Minimalista">Ampliar</button></div>
+        <div class="fc"><button type="button" class="feed-card" data-value="Moderno e Impactante"><img src="assets/feed-moderno-impactante.jpg" alt="Referência de feed: Moderno e Impactante" loading="lazy"><span class="fname"><em>Modelo 3</em>Moderno e Impactante</span></button><button type="button" class="zoom" aria-label="Ampliar modelo Moderno e Impactante">Ampliar</button></div>
+      </div>
+      <button type="button" class="feed-opt" data-value="Deixar a decisão por conta da equipe">Prefiro deixar essa decisão por conta da equipe.</button>
+    </section>
+    <!-- 9 -->
+    <section class="step" data-step="9" hidden>
+      <h2>09 — Informações adicionais</h2>
+      <p class="help">Existe algo mais que nossa equipe precisa saber?</p>
+      <div class="field"><label for="extra">Digite aqui qualquer informação, observação, preferência ou orientação importante.</label>
+        <textarea id="extra" name="extra" rows="7" placeholder="Pode incluir referências, concorrentes, campanhas, datas importantes, produtos específicos, restrições ou qualquer outra informação relevante."></textarea></div>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+    <nav class="nav">
+      <button type="button" class="ghost" id="back">← Voltar</button>
+      <button type="button" class="btn" id="next">Continuar <span aria-hidden="true">→</span></button>
+    </nav>
+  </form></div></div>
+</main>
+
+<div id="lb" class="lb" hidden><button type="button" aria-label="Fechar">×</button><img alt=""></div>
+<section id="sending" class="screen center" hidden><span class="spinner"></span><p class="lead">Enviando seu briefing…</p></section>
+
+<section id="done" class="screen center" hidden>
+  <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
+  <h2 class="done-title">Briefing enviado.</h2>
+  <p class="lead">Obrigado pelas informações. Nossa equipe irá analisar suas respostas e utilizar esses dados para desenvolver uma estratégia de conteúdo mais alinhada ao seu negócio.</p>
+  <p class="note" id="doneNote" hidden>Seus arquivos não puderam ser anexados, mas as respostas foram recebidas. Envie os materiais por Drive ou WeTransfer para a nossa equipe.</p>
+  <button class="btn" id="restart" type="button">Voltar ao início</button>
+</section>
+<script src="script.js"></script>
+</body>
+</html>
