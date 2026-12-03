@@ -106,16 +106,10 @@
         <button type="button" class="choice" data-value="sim">Sim, tenho materiais</button>
         <button type="button" class="choice" data-value="nao">Não tenho materiais</button></div></div>
       <div class="reveal" id="matSim" hidden>
-        <div class="field"><label>Fotos, vídeos, logos, PDFs, apresentações e outros arquivos</label>
-          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Selecionar arquivos">
-            <input type="file" id="files" multiple hidden>
-            <span class="plus" aria-hidden="true">+</span>
-            <p>Arraste seus arquivos aqui ou clique para selecionar.</p>
-            <small>Até 10 arquivos (25 MB cada, 50 MB no total). Para mais, use o link abaixo.</small>
-          </div>
-          <ul class="files" id="fileList"></ul></div>
-        <div class="field"><label for="link">Possui materiais armazenados no Google Drive, WeTransfer ou outro local?</label>
-          <input id="link" name="link" type="url" inputmode="url" placeholder="Cole aqui o link dos seus arquivos."></div>
+        <div class="field"><label for="link">Cole o link da pasta com os seus materiais</label>
+          <p class="hint">Fotos, vídeos, logos, PDFs, apresentações e outros arquivos, pelo Google Drive, WeTransfer, Dropbox ou onde preferir. Pode colar mais de um link.</p>
+          <textarea id="link" name="link" rows="3" inputmode="url" placeholder="Cole aqui o link dos seus arquivos."></textarea></div>
+        <p class="note">No Google Drive, deixe o acesso da pasta como “Qualquer pessoa com o link”, para a nossa equipe conseguir abrir. No WeTransfer, confira o prazo de validade do link.</p>
       </div>
       <p class="note reveal" id="matNao" hidden>Sem problema. Nossa equipe poderá desenvolver os materiais necessários a partir das informações deste briefing.</p>
     </section>
@@ -175,7 +169,6 @@
   <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
   <h2 class="done-title">Briefing enviado.</h2>
   <p class="lead">Obrigado pelas informações. Nossa equipe irá analisar suas respostas e utilizar esses dados para desenvolver uma estratégia de conteúdo mais alinhada ao seu negócio.</p>
-  <p class="note" id="doneNote" hidden>Seus arquivos não puderam ser anexados, mas as respostas foram recebidas. Envie os materiais por Drive ou WeTransfer para a nossa equipe.</p>
   <button class="btn" id="restart" type="button">Voltar ao início</button>
 </section>
 <script src="script.js"></script>

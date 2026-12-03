@@ -1,13 +1,11 @@
 /* ============ CONFIGURAÇÃO ============
-   Endpoint do Formspree (Vanilla JS / AJAX). Arquivos seguem os limites do Formspree:
-   até 10 arquivos, 25 MB cada. Mantemos 50 MB no total para o envio caber no tempo limite de 30 s. */
+   Endpoint do Formspree (Vanilla JS / AJAX). Materiais são enviados pelo cliente via link (Drive, WeTransfer etc.). */
 const ENDPOINT = "https://formspree.io/f/xnpdewoo";
-const MAX_FILES = 10, MAX_FILE = 25 * 1024 * 1024, MAX_TOTAL = 50 * 1024 * 1024;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const TOTAL = 9;
-let cur = 1, busy = false, files = [];
+let cur = 1, busy = false;
 const state = { temasSabe: "", materiais: "", feed: "" };
 
 const show = id => ["hero", "flow", "sending", "done"].forEach(x => { $("#" + x).hidden = x !== id; });
@@ -61,8 +59,8 @@ function validate(n) {
   if (n === 6) {
     if (!state.materiais) return { msg: "Escolha uma das opções." };
     const l = val("link");
-    if (state.materiais === "sim" && !files.length && !l) return { el: $("#link"), msg: "Anexe arquivos ou cole o link dos seus materiais." };
-    if (l && !/^https?:\/\/\S+\.\S+/i.test(l)) return { el: $("#link"), msg: "O link precisa começar com http:// ou https://." };
+    if (state.materiais === "sim" && !l) return { el: $("#link"), msg: "Cole o link dos seus materiais (Google Drive, WeTransfer ou outro)." };
+    if (l && !/https?:\/\/\S+\.\S+/i.test(l)) return { el: $("#link"), msg: "O link precisa começar com http:// ou https://." };
   }
   if (n === 7 && !$("#ciente").checked) return { el: $("#agree"), msg: "Para continuar, confirme que está de acordo com a contabilização dos posts." };
   if (n === 8 && !state.feed) return { el: $("#feed"), msg: "Escolha uma estrutura de feed ou a opção de deixar a decisão com a equipe." };
@@ -101,43 +99,7 @@ $$(".zoom").forEach(z => z.onclick = () => { const im = $("img", z.parentNode); 
 lb.onclick = () => { lb.hidden = true; };
 document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
 
-// Upload
-const drop = $("#drop"), input = $("#files");
-const fmt = b => b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
-const total = () => files.reduce((s, f) => s + f.size, 0);
-function addFiles(list) {
-  const msgs = new Set();
-  [...list].forEach(f => {
-    if (files.some(x => x.name === f.name && x.size === f.size)) return;
-    if (files.length >= MAX_FILES) return msgs.add("Máximo de 10 arquivos por envio.");
-    if (f.size > MAX_FILE) return msgs.add(`"${f.name}" passa de 25 MB. Use o link do Drive/WeTransfer.`);
-    if (total() + f.size > MAX_TOTAL) return msgs.add("O limite é de 50 MB no total. Use o link do Drive/WeTransfer para o restante.");
-    files.push(f);
-  });
-  setErr([...msgs].join(" "));
-  renderFiles(); input.value = "";
-}
-function renderFiles() {
-  const ul = $("#fileList"); ul.innerHTML = "";
-  files.forEach((f, i) => {
-    const li = document.createElement("li"), s = document.createElement("span"), b = document.createElement("button");
-    s.textContent = f.name; const em = document.createElement("em"); em.textContent = fmt(f.size); s.appendChild(em);
-    b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", "Remover " + f.name);
-    b.onclick = () => { files.splice(i, 1); renderFiles(); };
-    li.append(s, b); ul.appendChild(li);
-  });
-}
-drop.onclick = () => input.click();
-drop.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } };
-input.onchange = () => addFiles(input.files);
-["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
-["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
-drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
-window.addEventListener("dragover", e => e.preventDefault());
-window.addEventListener("drop", e => e.preventDefault());
-
-// Envio
-function buildData(withFiles) {
+function buildData() {
   const sim = state.temasSabe === "sim", mat = state.materiais === "sim";
   const tom = picked("tom").map(t => t === "Outro" ? "Outro: " + val("tomOutro") : t);
   const obj = [picked("objetivos").join(", "), val("objetivo")].filter(Boolean).join(" | ");
@@ -149,10 +111,6 @@ function buildData(withFiles) {
   put("possui_materiais", mat ? "Sim" : "Não"); put("link_dos_materiais", mat ? val("link") : "");
   put("ciencia_contabilizacao_posts", $("#ciente").checked ? "Sim — de acordo (carrossel: 1 slide = 1 post; pacote de 10 posts)" : "Não");
   put("estrutura_do_feed", state.feed); put("informacoes_adicionais", val("extra"));
-  if (mat && files.length) {
-    if (withFiles) files.forEach(f => fd.append("arquivos", f, f.name));
-    else put("anexos_nao_recebidos", files.map(f => f.name).join(", "));
-  }
   return fd;
 }
 
@@ -183,27 +141,17 @@ async function post(fd) {
 async function submit() {
   busy = true; $("#next").disabled = true;
   show("sending");
-  let semAnexos = false;
-  try {
-    const hasFiles = state.materiais === "sim" && files.length > 0;
-    try { await post(buildData(true)); }
-    catch (e) {
-      if (!hasFiles) throw e;
-      // Plano sem upload (ou arquivo recusado): reenvia o briefing sem anexos para não perder as respostas.
-      await post(buildData(false)); semAnexos = true;
-    }
-    $("#doneNote").hidden = !semAnexos;
-    show("done");
-  } catch (err) {
+  try { await post(buildData()); show("done"); }
+  catch (err) {
     console.error(err); show("flow"); render();
     setErr("Não foi possível enviar agora. Verifique sua conexão e tente de novo. Suas respostas continuam preenchidas.");
   } finally { busy = false; $("#next").disabled = false; }
 }
 
 $("#restart").onclick = () => {
-  $("#form").reset(); files = []; renderFiles(); cur = 1; state.temasSabe = state.materiais = state.feed = "";
+  $("#form").reset(); cur = 1; state.temasSabe = state.materiais = state.feed = "";
   $("#ciente").checked = false;
   $$(".chip,.choice,.feed-card,.feed-opt").forEach(c => c.setAttribute("aria-pressed", "false"));
   ["temasSim", "temasNao", "matSim", "matNao", "tomOutro"].forEach(i => $("#" + i).hidden = true);
-  $("#doneNote").hidden = true; $("#bar").classList.remove("on"); $("#bar i").style.width = "0"; show("hero"); window.scrollTo(0, 0);
+  $("#bar").classList.remove("on"); $("#bar i").style.width = "0"; show("hero"); window.scrollTo(0, 0);
 };
